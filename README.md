@@ -1,30 +1,39 @@
 # Pluto DAW · Eclipse
 
-**0.6.0 Alpha · Сборка 612**
+**0.6.0 Alpha · Build 612**
 
-Соберите ритм в пошаговом секвенсоре, напишите партию в Piano Roll и сведите дорожки в микшере. В Pluto есть 48 встроенных эффектов, включая коррекцию вокала Polaris AutoTune, эквалайзер Orbit EQ и эмуляцию ленты Voyager Tape.
+Program a beat in the step sequencer, write a melody in the piano roll and bring the tracks together in the mixer. Pluto includes 48 effects, from vocal tuning to tape saturation.
 
-[**Скачать для Windows x64**](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse/Pluto-Eclipse-Windows-x64.zip) · [Все файлы релиза](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse) · [Исходники GPLv3](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse/Pluto-Eclipse-source.zip)
+[**Download Pluto DAW**](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse.1) · [Source archive](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.1/Pluto-Eclipse-source.zip) · [Build guide](docs/BUILD.md)
 
-## Быстрый старт
+## Get started
 
-**Windows 11 x64** · Распакуйте ZIP целиком в папку с правом записи. Запустите **Pluto-Eclipse.exe** и выберите интерфейс в разделе «Настройки → Аудио и MIDI». Сохраните папку tools рядом с программой. В портативную версию Core не включён дополнительный модуль Nova Stems.
+**English is the default on first launch.** Pluto remembers your language choice. Russian is available in Settings.
 
-Это альфа-версия. Сохраните копии важных проектов перед первым открытием. [Сообщить об ошибке](https://github.com/karlalex732-dotcom/PlutoDAW/issues/new) можно с указанием ОС, аудиоинтерфейса и действий, после которых возникла проблема.
+| Platform | File | Installation |
+| --- | --- | --- |
+| Windows 11 x64 | [Pluto-Eclipse-Windows-x64.zip](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.1/Pluto-Eclipse-Windows-x64.zip) | Extract the whole ZIP to a writable folder and run **Pluto-Eclipse.exe**. Keep the tools folder beside it. |
+| Apple Silicon | [Pluto-Eclipse-macOS-arm64.pkg](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse.1) | The package installs **Pluto.app** in Applications. This build requires an M-series Mac. |
 
-## Встроенные эффекты
+Select your audio interface in Settings → Audio & MIDI. The Windows portable Core package includes project import and audio export. It does not include the optional Nova Stems module.
 
-**Polaris AutoTune** · Выберите тональность и лад, затем настройте скорость и силу коррекции. На дисплее видны входная и целевая ноты.
+The Mac app is signed locally (ad hoc). The installer has no Developer ID signature or Apple notarization. macOS may block it.
 
-![Polaris AutoTune с индикаторами входной и целевой ноты](docs/Polaris-AutoTune.png)
+This is an alpha release. Back up important sessions before opening them. If you [report a bug](https://github.com/karlalex732-dotcom/PlutoDAW/issues/new), include your OS, audio interface and the steps to reproduce it.
+
+## Inside the effects rack
+
+**Polaris AutoTune** · Pick a root note and scale, then adjust retune speed and strength. Watch the detected pitch move toward the target note.
+
+![Polaris AutoTune showing the detected note, correction and pitch target](docs/Polaris-AutoTune-EN.png)
 
 | Orbit EQ | Voyager Tape |
 | --- | --- |
-| ![Эквалайзер Orbit EQ](docs/Orbit-EQ.png) | ![Эмулятор ленты Voyager Tape](docs/Voyager-Tape.png) |
-| Настройте частоту, усиление и ширину полосы по спектру. | Добавьте насыщение и подмешайте обработанный сигнал. |
+| ![Orbit EQ spectrum and filter bands](docs/Orbit-EQ-EN.png) | ![Voyager Tape with input and output meters](docs/Voyager-Tape-EN.png) |
+| Sweep a band to find a resonance, then narrow the cut. | Drive the tape stage and blend the result with your dry signal. |
 
-## Код и сборка
+## Source and verification
 
-В разделе [Releases](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse) выберите **Pluto-Eclipse-source.zip**. Внутри находятся исходники приложения, сценарии сборки, лицензия GPLv3 и уведомления о сторонних компонентах. Для проверки архивов скачайте [SHA256SUMS.txt](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse/SHA256SUMS.txt).
+Get **[Pluto-Eclipse-source.zip](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.1/Pluto-Eclipse-source.zip)** for the full application source, build scripts, GPLv3 license and third-party notices. GitHub’s automatic archives contain the release repository files only.
 
-[Инструкция по сборке](docs/BUILD.md) · [Сборка для Apple Silicon](https://github.com/karlalex732-dotcom/PlutoDAW/actions/workflows/eclipse-mac.yml)
+The [release page](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse.1) includes SHA-256 checksums. The [Apple Silicon workflow](https://github.com/karlalex732-dotcom/PlutoDAW/actions/workflows/eclipse-mac.yml) verifies the source archive, compiles the app and tests the native menus before packaging.
