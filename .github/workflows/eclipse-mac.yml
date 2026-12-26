@@ -1,0 +1,119 @@
+name: Pluto Eclipse for Apple Silicon
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: eclipse-apple-silicon
+  cancel-in-progress: false
+
+env:
+  TAG: v0.6.0-eclipse
+  SOURCE_SHA256: a1cc82999c6a1bad91024bb20f7d542634b0a7297d4ae41b203b7b3b291b3a60
+  PACKAGE: Pluto-Eclipse-macOS-arm64.pkg
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v0.6.0-eclipse'
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: Pluto-Eclipse-source
+    steps:
+      - name: Verify the exact source archive from this release
+        working-directory: .
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          sw_vers
+          xcodebuild -version
+          curl -fLsS --retry 4 "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Pluto-Eclipse-source.zip" -o source.zip
+          echo "$SOURCE_SHA256  source.zip" | shasum -a 256 -c -
+          unzip -q source.zip
+          # The Mac packaging metadata still refers to build 611 in the archive.
+          sed -i '' 's/611/612/g' Pluto-Eclipse-source/packaging/macos/{Info.plist.in,package.sh}
+          # SWELL BitBlt returns void. The Apple paint path always passes a null cache.
+          sed -i '' 's/if(!cachedFace||!BitBlt(.*))drawFace(dc);/drawFace(dc);/' Pluto-Eclipse-source/src/native_fx_editor.cpp
+          # The Eclipse UI loads legacy theme assets only for the resource test.
+          sed -i '' 's/if(!view->auroraLimb)/view->loadDracula(); if(!view->auroraLimb)/' Pluto-Eclipse-source/src/macos/app_main.inc
+      - name: Configure and compile native app, plug-in fixture and tests
+        run: |
+          set -euo pipefail
+          cmake -S . -B build/macos-arm64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 -DPLUTO_BUILD_TESTS=ON
+          cmake --build build/macos-arm64 --parallel 3 -- -k 2>&1 | tee build/macos-build.log
+      - name: Test core, multi-output plug-ins, startup and native editors
+        run: |
+          set -euo pipefail
+          ctest --test-dir build/macos-arm64 --output-on-failure --no-tests=error
+          app=build/macos-arm64/Pluto.app/Contents/MacOS/Pluto
+          "$app" --platform-smoke
+          python3 - "$app" <<'PY'
+          import subprocess, sys
+          subprocess.run([sys.argv[1], '--ui-smoke', 'build/macos-ui'], check=True, timeout=100)
+          PY
+          test -s build/macos-ui/startup.png
+      - name: Build and test the audio codecs
+        env:
+          PLUTO_BUILD_JOBS: "3"
+        run: |
+          bash packaging/macos/build-codecs.sh > build/macos-codecs.log 2>&1 || { tail -n 100 build/macos-codecs.log; exit 1; }
+      - name: Prepare native Python, project import and stem separation
+        env:
+          PLUTO_WITH_STEMS: "1"
+        run: |
+          bash packaging/macos/prepare-runtime.sh > build/macos-runtime.log 2>&1 || { tail -n 100 build/macos-runtime.log; exit 1; }
+      - name: Sign locally and verify installer contents
+        run: |
+          set -euo pipefail
+          bash packaging/macos/package.sh build/macos-arm64/Pluto.app > build/macos-package.log 2>&1 || { tail -n 100 build/macos-package.log; exit 1; }
+          cd dist/macos-arm64
+          mv Pluto-0.6.0-alpha-macos-arm64-build612.pkg "$PACKAGE"
+          shasum -a 256 "$PACKAGE" > SHA256SUMS-macOS.txt
+          shasum -a 256 -c SHA256SUMS-macOS.txt
+      - name: Save tested release files
+        uses: actions/upload-artifact@v6
+        with:
+          name: Pluto-Eclipse-macOS-arm64
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          path: |
+            Pluto-Eclipse-source/dist/macos-arm64/Pluto-Eclipse-macOS-arm64.pkg
+            Pluto-Eclipse-source/dist/macos-arm64/SHA256SUMS-macOS.txt
+      - name: Save build logs and native screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: macOS-diagnostics
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            Pluto-Eclipse-source/build/*.log
+            Pluto-Eclipse-source/build/macos-ui/
+            Pluto-Eclipse-source/build/macos-arm64/Testing/Temporary/LastTest.log
+            Pluto-Eclipse-source/dist/macos-arm64/*.txt
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: Pluto-Eclipse-macOS-arm64
+      - name: Attach verified package to the existing release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS-macOS.txt
+          gh release upload "$TAG" "$PACKAGE" SHA256SUMS-macOS.txt --repo "$GITHUB_REPOSITORY"
