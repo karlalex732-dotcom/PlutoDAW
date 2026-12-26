@@ -2,13 +2,22 @@ name: Pluto Eclipse for Apple Silicon
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Apple Silicon runner
+        type: choice
+        required: true
+        default: macos-26
+        options:
+          - macos-26
+          - macos-15
   release:
     types: [published]
 
 permissions: {}
 
 concurrency:
-  group: eclipse-apple-silicon
+  group: eclipse-apple-silicon${{ inputs.runner == 'macos-15' && '-15' || '' }}
   cancel-in-progress: false
 
 env:
@@ -19,7 +28,7 @@ env:
 jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v0.6.0-eclipse'
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner == 'macos-15' && 'macos-15' || 'macos-26' }}
     timeout-minutes: 60
     defaults:
       run:
