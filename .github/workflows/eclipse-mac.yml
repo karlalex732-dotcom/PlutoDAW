@@ -7,7 +7,7 @@ on:
         description: Apple Silicon runner
         type: choice
         required: true
-        default: macos-26
+        default: macos-15
         options:
           - macos-26
           - macos-15
@@ -17,18 +17,18 @@ on:
 permissions: {}
 
 concurrency:
-  group: eclipse-apple-silicon${{ inputs.runner == 'macos-15' && '-15' || '' }}
+  group: eclipse-apple-silicon-en
   cancel-in-progress: false
 
 env:
-  TAG: v0.6.0-eclipse
-  SOURCE_SHA256: a1cc82999c6a1bad91024bb20f7d542634b0a7297d4ae41b203b7b3b291b3a60
+  TAG: v0.6.0-eclipse.1
+  SOURCE_SHA256: 378da357a9fedc5cf38ff9e6002723103b41a19f10c94ba900edc8acd75f2c50
   PACKAGE: Pluto-Eclipse-macOS-arm64.pkg
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v0.6.0-eclipse'
-    runs-on: ${{ inputs.runner == 'macos-15' && 'macos-15' || 'macos-26' }}
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v0.6.0-eclipse.1'
+    runs-on: ${{ inputs.runner == 'macos-26' && 'macos-26' || 'macos-15' }}
     timeout-minutes: 60
     defaults:
       run:
@@ -51,6 +51,9 @@ jobs:
           sed -i '' 's/if(!cachedFace||!BitBlt(.*))drawFace(dc);/drawFace(dc);/' Pluto-Eclipse-source/src/native_fx_editor.cpp
           # The Eclipse UI loads legacy theme assets only for the resource test.
           sed -i '' 's/if(!view->auroraLimb)/view->loadDracula(); if(!view->auroraLimb)/' Pluto-Eclipse-source/src/macos/app_main.inc
+          # Validate clean-profile language before the native menu switch test.
+          sed -i '' 's/verifyMenu(language);/if(language != 0) throw std::runtime_error("Expected English on first launch"); verifyMenu(0); std::cout << "First launch menu verified in English" << std::endl;/' Pluto-Eclipse-source/src/macos/app_main.inc
+          grep -q 'First launch menu verified in English' Pluto-Eclipse-source/src/macos/app_main.inc
       - name: Configure and compile native app, plug-in fixture and tests
         run: |
           set -euo pipefail
