@@ -1,26 +1,28 @@
-# Как собрать Pluto DAW Eclipse 612
+# Building Pluto DAW Eclipse 612
 
-[Релиз 0.6.0 Alpha](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse) · [Скачать исходники](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse/Pluto-Eclipse-source.zip)
+[Release v0.6.0-eclipse.1](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse.1) · [Download the full source archive](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.1/Pluto-Eclipse-source.zip)
 
-Код приложения, сценарии сборки и исходные архивы кодеков находятся в **Pluto-Eclipse-source.zip**. Автоматические архивы GitHub с названием Source code содержат только файлы репозитория на момент создания тега.
+Use **Pluto-Eclipse-source.zip** for the application code, build scripts and codec sources. GitHub’s automatically generated Source code archives contain only the release repository at the tag.
 
-SHA-256 архива Pluto-Eclipse-source.zip
+Expected SHA-256 for Pluto-Eclipse-source.zip
 
-    a1cc82999c6a1bad91024bb20f7d542634b0a7297d4ae41b203b7b3b291b3a60
+    378da357a9fedc5cf38ff9e6002723103b41a19f10c94ba900edc8acd75f2c50
 
 ## Windows x64
 
-1. Распакуйте архив в каталог с коротким путём и откройте README.txt.
-2. Соберите кодеки по инструкции из архива. Проверьте расположение tools/ffmpeg/bin/ffmpeg.exe.
-3. Распакуйте LLVM-MinGW UCRT 20261215 в указанную в README папку и выполните `.\build-eclipse.ps1` в PowerShell.
-4. Программа появится в build/Pluto-Eclipse.exe. В портативной версии сохраняйте рядом папку tools. Для импорта внешних проектов требуется среда Python 3.12.
+1. Extract the archive to a short writable path and open README.txt.
+2. Follow the codec instructions in the archive and place the encoder at tools/ffmpeg/bin/ffmpeg.exe.
+3. Extract LLVM-MinGW UCRT 20261215 as described in README.txt and run `.\build-eclipse.ps1` from PowerShell in the extracted source tree.
+4. The executable is written to build/Pluto-Eclipse.exe. Keep the tools folder with the portable application. Project import requires the Python 3.12 runtime.
 
 ## Apple Silicon
 
-[Сценарий сборки](../.github/workflows/eclipse-mac.yml) использует тот же архив и проверяет его SHA-256. В нём также записаны изменения для macOS, которые нужно применить перед компиляцией. Это дополнение к инструкции Windows внутри архива.
+The [release workflow](../.github/workflows/eclipse-mac.yml) verifies the same source archive. It also contains the macOS packaging version update, the SWELL drawing compatibility adjustment and the resource and English first-launch checks.
 
-Используйте Mac с Xcode, CMake и Python 3. После применения изменений из шага проверки архива перейдите в каталог Pluto-Eclipse-source и выполните команды сборки и тестов из сценария. Для создания установщика выполните шаги подготовки кодеков, Python и упаковки. В каталоге dist/macos-arm64 появится установщик .pkg для arm64. Приложение подписывается локально (ad hoc), без Developer ID и нотариального заверения Apple.
+On an Apple Silicon Mac with Xcode, CMake and Python 3, apply the macOS changes in the first workflow step. From the extracted Pluto-Eclipse-source directory, run the configure, build and test commands. The native UI test checks the initial Session menu, switches language and switches back. Run the codec and runtime steps before packaging. The installer will appear in dist/macos-arm64.
 
-## Лицензия
+The application uses a local ad hoc signature. The installer is not Developer ID signed or notarized by Apple.
 
-Pluto DAW распространяется на условиях GPLv3. В архиве прилагаются LICENSE.txt, THIRD_PARTY_NOTICES.txt и лицензии компонентов. Для сторонних компонентов действуют их собственные условия.
+## License
+
+Pluto DAW is distributed under GPLv3. See LICENSE.txt and THIRD_PARTY_NOTICES.txt in the application source archive. Third-party components retain their respective licenses.
