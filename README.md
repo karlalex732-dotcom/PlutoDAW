@@ -1,27 +1,25 @@
 <img src="docs/Pluto_DAW_Icon.png" alt="Pluto DAW" width="124">
 
-# Pluto DAW · Eclipse
+# Pluto DAW · PULSAR 707 Volt
 
-**0.6.0 Alpha · Build 613**
+**0.7.0 Alpha · Build 707 · Apple Silicon and Windows x64**
 
-Program a beat in the step sequencer, write a melody in the piano roll and bring the tracks together in the mixer. Pluto includes 48 effects, from vocal tuning to tape saturation.
+Write a beat, record guitar and mix your tracks in one project. Pluto includes 15 instruments and 48 built-in effects. The new **Volt Guitar** gives you 12 amp models, 120 presets and A/B controls to compare two tones on the same take.
 
-[**Download Pluto DAW**](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse.2) · [Source archive](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.2/Pluto-Eclipse-source.zip) · [Build guide](docs/BUILD.md)
+[Download the latest release](https://github.com/karlalex732-dotcom/PlutoDAW/releases/latest) · [Watch the guitar demo](https://youtube.com/shorts/DvmxQV06MDk) · [Hear a house track made in Pluto](https://youtu.be/nWMl1_xEE8Y)
 
 ## Get started
 
-**English is the default on first launch.** Pluto remembers your language choice. Russian is available in Settings.
-
-| Platform | File | Installation |
+| Platform | Download | Installation |
 | --- | --- | --- |
-| Windows 11 x64 | [Pluto-Eclipse-Windows-x64.zip](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.2/Pluto-Eclipse-Windows-x64.zip) | Extract the whole ZIP to a writable folder and run **Pluto-Eclipse.exe**. Keep the tools folder beside it. |
-| Apple Silicon | [Pluto-Eclipse-macOS-arm64.pkg](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.2/Pluto-Eclipse-macOS-arm64.pkg) | The package installs **Pluto.app** in Applications. This build requires an M-series Mac. |
+| macOS 12+ on Apple Silicon | [Pluto-707-Volt-macOS-arm64.pkg](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.7.0-pulsar.707-volt/Pluto-707-Volt-macOS-arm64.pkg) | Install **Pluto DAW PULSAR 707 Volt** in Applications. |
+| Windows 11 x64 | [Pluto-707-Volt-Windows-x64.zip](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.7.0-pulsar.707-volt/Pluto-707-Volt-Windows-x64.zip) | Extract the whole ZIP to a writable folder. Keep the tools and sample bank beside **Pluto-PULSAR-707-Volt.exe**. |
 
-Select your audio interface in Settings → Audio & MIDI. The Windows portable Core package includes project import and audio export. It does not include the optional Nova Stems module.
+Select your interface in **Settings → Audio & MIDI**. To record your first guitar part, choose **Sources → + Guitar track · Volt Guitar**. Select your mono input and lower the listening volume before enabling monitoring. Try Silk Road, Live Wire and Seven Teeth. On an existing track, open **Pluto Tools → Volt Guitar · Selected track**.
 
-The Mac app is signed locally (ad hoc). The installer has no Developer ID signature or Apple notarization. macOS may block it.
+English is the default on first launch. Russian is available in Settings. Quasar supports local project commands on both platforms. The optional MLX model runner requires macOS. Model weights are separate.
 
-This is an alpha release. Back up important sessions before opening them. If you [report a bug](https://github.com/karlalex732-dotcom/PlutoDAW/issues/new), include your OS, audio interface and the steps to reproduce it.
+These are alpha builds. The Mac app is ad hoc signed. The installer has no Developer ID signature or Apple notarization. The Windows executable is unsigned and was cross-compiled on macOS. Native Windows playback and hardware testing are pending. Back up important sessions before opening them. If you [report a bug](https://github.com/karlalex732-dotcom/PlutoDAW/issues/new), include your OS, audio interface and the steps to reproduce it.
 
 ## Inside the effects rack
 
@@ -36,6 +34,9 @@ This is an alpha release. Back up important sessions before opening them. If you
 
 ## Source and verification
 
-Get **[Pluto-Eclipse-source.zip](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.6.0-eclipse.2/Pluto-Eclipse-source.zip)** for the full application source, build scripts, GPLv3 license and third-party notices. GitHub’s automatic archives contain the release repository files only.
+The [707 release](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.7.0-pulsar.707-volt) includes [SHA-256 checksums](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.7.0-pulsar.707-volt/SHA256SUMS.txt) and the corresponding GPLv3 sources with build scripts, licensing information and third-party notices.
 
-The [release page](https://github.com/karlalex732-dotcom/PlutoDAW/releases/tag/v0.6.0-eclipse.2) includes SHA-256 checksums. The [Apple Silicon workflow](https://github.com/karlalex732-dotcom/PlutoDAW/actions/workflows/eclipse-mac.yml) verifies the source archive, compiles the app and tests the native menus before packaging.
+- [macOS source](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.7.0-pulsar.707-volt/Pluto-707-Volt-macOS-source.tar.gz) includes `BUILD-707.md`.
+- [Windows source](https://github.com/karlalex732-dotcom/PlutoDAW/releases/download/v0.7.0-pulsar.707-volt/Pluto-707-Volt-Windows-source.zip) includes `BUILD-WIN707.md`.
+
+GitHub’s automatic source archives contain only the release repository files.
